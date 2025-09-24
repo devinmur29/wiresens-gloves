@@ -23,44 +23,280 @@
   </header>
   <main class="site-main">
     <h1>Recording Instructions</h1>
-<p>Before taking a recording with your gloves, you will need to download software and firmware, upload firmware to microcontrollers, and use the software to cofigure the devices.</p>
-<h2>Setup Software</h2>
-<p>Follow the installation instructions in the following GitHub Repos</p>
+<p>Before recording with your gloves, you’ll need to:</p>
+<ol>
+<li>Install the required software and firmware.</li>
+<li>Upload firmware to your microcontrollers.</li>
+<li>Configure the devices using the backend and GUI tools.</li>
+</ol>
+<hr>
+<h2>🚀 Quick Start (For Pre-Assembled Gloves)</h2>
+<p>If you already have a working set of gloves (you did not build them yourself), you can <strong>skip straight to recording</strong>:</p>
+<ol>
+<li>
+<p>Clone and install <a href="https://github.com/devinmur29/WiReSensBackend">WiReSensBackend</a>.</p>
+</li>
+<li>
+<p>Plug the <strong>receiver microcontroller</strong> into your laptop and power the <strong>transmitter microcontroller</strong> (the one connected to the glove) either with a LiPo battery or by plugging it into a power source via USB cable.</p>
+</li>
+<li>
+<p>Activate your Python environment.</p>
+</li>
+<li>
+<p>Run port detection:</p>
+<pre><code class="language-bash">python autoDetectPort.py [--small] [--left] [--right]
+</code></pre>
 <ul>
-<li>WiSens Toolkit <a href="https://github.com/devinmur29/WiSensToolkit/tree/main">repo link</a>: Firmware for microcontrollers</li>
-<li>WiReSensBackend <a href="https://github.com/devinmur29/WiReSensBackend">repo link</a>: Python library for interfacing with sensors</li>
-<li>(Optional) WiReSensWeb <a href="https://github.com/devinmur29/WiReSensWeb">repo link</a>: Real-time visualizer and GUI. Accessible from <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a> with an internet connection. To have access to the web GUI without an internet connection you will need to set it up locally.</li>
+<li><code>--small</code> = if using small gloves</li>
+<li><code>--left</code> / <code>--right</code> = if recording from only one glove</li>
 </ul>
-<h2>Upload Firmware</h2>
-<p>A transmitter is defined as a microcontroller which is attached to the readout circuit connected to an actual glove sensor via flex cables.</p>
-<p>A receiver is a lone microcontroller which receives wireless data from the glove sensors (the transmitter microcontroller) and forwards it to the laptop.</p>
-<p>If you plan to use ESP-NOW (recommended for most portable, fastest throughput, longest range wireless comms), you will need to upload firmware to both the receiver and transmitter microcontrollers. Otherwise (if you plan to use over USB-serial, WiFi, or Bluetooth), it is only necessary to upload to the transmitter.</p>
+</li>
+<li>
+<p>If successful, you’ll see:</p>
+<pre><code>✅ Success: Config file used and ports discovered.
+</code></pre>
+</li>
+<li>
+<p>Start recording:</p>
+<pre><code class="language-bash">python recordOnly.py [--small] [--left] [--right]
+</code></pre>
+</li>
+</ol>
+<p>👉 That’s it! You’re ready to record.<br>
+👉 If you want to calibrate your gloves or use the Web GUI, continue with the sections below.</p>
+<hr>
+<h2>1. Install Software</h2>
+<p>Follow the installation instructions from the following repositories:</p>
+<ul>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiSensToolkit/tree/main">WiSensToolkit</a>:</strong> Firmware for the microcontrollers</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiReSensBackend">WiReSensBackend</a>:</strong> Python library for interfacing with sensors</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiReSensWeb">WiReSensWeb</a> (Optional):</strong> Real-time visualizer and GUI.</p>
+<ul>
+<li>Use it online at <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a></li>
+<li>Or set it up locally for offline access.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>2. Upload Firmware</h2>
+<p><em>(skip if gloves already shipped pre-flashed)</em></p>
+<h3>Transmitter vs. Receiver</h3>
+<ul>
+<li><strong>Transmitter:</strong> ESP32 connected to the readout circuit and glove sensor via flex cables.</li>
+<li><strong>Receiver:</strong> Standalone ESP32 that receives wireless data from the transmitter and forwards it to your laptop.</li>
+</ul>
+<p>👉 If using <strong>ESP-NOW (recommended: fastest, longest range, most portable)</strong>, upload firmware to <strong>both</strong> transmitter and receiver.<br>
+👉 If using <strong>USB-Serial, WiFi, or Bluetooth</strong>, upload firmware to the <strong>transmitter only</strong>.</p>
+<hr>
 <h3>Upload Receiver Firmware</h3>
 <ol>
-<li>Grab an ESP32 which will be the receiver, and connect it to your laptop via a USB cable.</li>
-<li>Open the folder with the WiSensToolkit repository in VsCode. Set the serial port by searching for the <code>pioarduino: set project port</code> command.  Ctrl + Shift + P &gt; Search and select command &gt; Select Serial Port. The Port will say something like CP210x USB to UART Bridge.<br>
+<li>
+<p>Connect an ESP32 (receiver) to your laptop via USB.</p>
+</li>
+<li>
+<p>In VSCode, open the <strong>WiSensToolkit</strong> folder.</p>
+<ul>
+<li>Set the serial port: <code>Ctrl + Shift + P</code> → search for <code>pioarduino: set project port</code> → select the port (e.g., <em>CP210x USB to UART Bridge</em>).<br>
 <img src="/assets/setport1.png" alt="select port 1"><br>
 <img src="/assets/setport2.png" alt="select port 2"></li>
-<li>Open the file platformio.ini and make sure the <code>build_src_filter</code> reads <code>build_src_filter = +&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; -&lt;noCalibrate.cpp&gt;</code>. (This sets the receiver code as the code to be uploaded)</li>
-<li>Upload espReceive.cpp by running the <code>pioarduino: Upload and monitor</code> command<br>
-<img src="/assets/uploadFirmware.png" alt="upload"></li>
-<li>In the serial monitor that opens, find and make a note of the MAC address of the receiver, converting each hex to decimal (you can use an <a href="https://www.rapidtables.com/convert/number/hex-to-decimal.html">online converter</a>). For example <code>14:2b:2f:ca:6b:80</code> -&gt; <code>[20,43,47,202,107,128]</code>. When done you can disconnect the receiver from your laptop.</li>
+</ul>
+</li>
+<li>
+<p>Open <code>platformio.ini</code> and set:</p>
+<pre><code>build_src_filter = +&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; -&lt;noCalibrate.cpp&gt;
+</code></pre>
+</li>
+<li>
+<p>Upload with <code>pioarduino: Upload and monitor</code>.<br>
+<img src="/assets/uploadFirmware.png" alt="upload"></p>
+</li>
+<li>
+<p>In the serial monitor, copy the receiver’s MAC address and convert each hex pair to decimal (use <a href="https://www.rapidtables.com/convert/number/hex-to-decimal.html">this converter</a>).<br>
+Example: <code>14:2b:2f:ca:6b:80</code> → <code>20:43:47:202:107:128</code><br>
+<img src="/assets/macAddress.png" alt="mac"></p>
+</li>
+<li>
+<p>Disconnect the receiver.</p>
+</li>
 </ol>
-<p><img src="/assets/macAddress.png" alt="mac"></p>
+<hr>
 <h3>Upload Transmitter Firmware</h3>
-<p>Grab the esp32 connected to the readout circuit to be the transmitter, and connect it to your laptop via a USB cable. Follow steps 1-4 again, instead making sure the build_src_filter is <code>build_src_filter = -&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; +&lt;noCalibrate.cpp&gt;</code></p>
-<h2>Configure Transmitter</h2>
-<p>The rest of the setup takes place in the WiReSensBackend and Web GUI.</p>
 <ol>
-<li>Activate your python environment and start the python backend (python <a href="http://startBackend.py">startBackend.py</a>). Also visit <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a> in the browser.</li>
-<li></li>
-<li>Load config → oneGloveTransmitter{left or right}.json. Device Panel → Edit button → Program Device4</li>
-<li>Load config → oneGloveReceiver{left or right}.json.  Click Record to test that the device is working.</li>
+<li>
+<p>Connect the ESP32 attached to the glove readout circuit.</p>
+</li>
+<li>
+<p>In <code>platformio.ini</code>, set:</p>
+<pre><code>build_src_filter = -&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; +&lt;noCalibrate.cpp&gt;
+</code></pre>
+</li>
+<li>
+<p>Upload with the same steps as the receiver.</p>
+</li>
 </ol>
-<h2>Recording from the Web GUI</h2>
-<h2>Calibrating the Gloves</h2>
-<h2>Recording from the Backend</h2>
-<h2>Running custom Python methods on data in real time</h2>
+<hr>
+<h2>3. Configure Transmitter</h2>
+<p>Configuration uses <strong>WiReSensBackend</strong> and the <strong>Web GUI</strong>:</p>
+<ol>
+<li>
+<p>Keep the transmitter connected via USB.</p>
+<ul>
+<li>
+<p>Start the backend:</p>
+<pre><code class="language-bash">python startBackend.py
+</code></pre>
+</li>
+<li>
+<p>Open the GUI: <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a> (or <code>localhost:3000</code> if local).</p>
+</li>
+</ul>
+</li>
+<li>
+<p>In the GUI, click <strong>Load Config</strong> and select the JSON file from the backend’s <code>configs</code> folder (e.g., <code>oneGloveTransmitter{Left|Right}.json</code>).<br>
+<img src="/assets/loadConfig.png" alt="load config"></p>
+</li>
+<li>
+<p>Click the <strong>Wireless Comms (🛜)</strong> button and paste the converted decimal MAC address from the receiver step. Save settings.<br>
+<img src="/assets/macAddressnew.png" alt="mac address"></p>
+</li>
+<li>
+<p>Open the <strong>Device Panel → Edit Device</strong>, set the serial port to the transmitter’s port, and click <strong>Program Device</strong>.<br>
+<img src="/assets/programDevice.png" alt="program device"></p>
+</li>
+<li>
+<p>The transmitter can now run on USB or a LiPo battery.<br>
+<img src="/assets/battery.png" alt="battery"></p>
+</li>
+</ol>
+<hr>
+<h2>4. Recording via Web GUI</h2>
+<ol>
+<li>Connect the <strong>receiver</strong> to your laptop.</li>
+<li>Load the receiver config JSON (e.g., <code>oneGloveSerialReceiver{Left|Right}{Large|Small}.json</code>).</li>
+<li>In the device panel, set the receiver’s serial port and click <strong>Program Device</strong>.</li>
+<li>Click <strong>Record</strong> in the GUI.</li>
+</ol>
+<hr>
+<h2>5. Calibrating the Gloves</h2>
+<ol>
+<li>
+<p>Ensure both transmitter and receiver are plugged in.</p>
+</li>
+<li>
+<p>Install the <strong>Serial Monitor</strong> extension for VSCode.<br>
+<img src="/assets/serialmonitor.png" alt="serial monitor"></p>
+</li>
+<li>
+<p>In the GUI, switch to <strong>Default Visualization</strong> and start recording to see glove signals.</p>
+</li>
+<li>
+<p>In the serial monitor, connect to the <strong>transmitter’s port</strong> at <strong>250000 baud</strong>.<br>
+<img src="/assets/serialsettings.png" alt="serial settings"></p>
+</li>
+<li>
+<p><strong>Noise Calibration:</strong></p>
+<ul>
+<li>Type <code>noise</code> and press Enter.</li>
+<li>Wait 1 min (no pressure needed). You’ll see “finished noise calibration” when done.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sensitivity Calibration:</strong></p>
+<ul>
+<li>Type <code>mins</code> and press Enter.</li>
+<li>Apply max pressure to every area of the glove until signals saturate (≈5 min).</li>
+<li>Type <code>stopMins</code> when finished.</li>
+</ul>
+</li>
+<li>
+<p>Reset the transmitter (button press or unplug/replug). Data is now calibrated.</p>
+</li>
+</ol>
+<hr>
+<h2>6. Recording via Backend (Headless)</h2>
+<ol>
+<li>
+<p>In <strong>WiReSensBackend</strong>, activate your Python environment.</p>
+</li>
+<li>
+<p>With receiver microcontrollers connected to your laptop and transmitter microcontrollers powered, run port detection:</p>
+<pre><code class="language-bash">python autoDetectPort.py [--small] [--left] [--right]
+</code></pre>
+<ul>
+<li>
+<p><code>--small</code> = using small gloves</p>
+</li>
+<li>
+<p><code>--left</code> / <code>--right</code> = only record one glove</p>
+</li>
+<li>
+<p>Success message:</p>
+<pre><code>✅ Success: Config file used and ports discovered.
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p>Record:</p>
+<pre><code class="language-bash">python recordOnly.py [--small] [--left] [--right]
+</code></pre>
+</li>
+</ol>
+<h2>Creating MP4 Videos of Tactile Recordings</h2>
+<p>The script <code>createViz.py</code> generates an MP4 visualization of tactile recordings from one or both glove HDF5 files.</p>
+<h3>Usage</h3>
+<pre><code class="language-bash">python createViz.py [--left_h5 LEFT_FILE] [--right_h5 RIGHT_FILE] [--small] [--output OUTPUT_FILE]
+</code></pre>
+<h3>Arguments</h3>
+<ul>
+<li>
+<p><code>--left_h5 &lt;path&gt;</code><br>
+Path to the HDF5 file for the <strong>left glove</strong>.<br>
+Example: <code>--left_h5 recordings/left_glove.hdf5</code></p>
+</li>
+<li>
+<p><code>--right_h5 &lt;path&gt;</code><br>
+Path to the HDF5 file for the <strong>right glove</strong>.<br>
+Example: <code>--right_h5 recordings/right_glove.hdf5</code></p>
+</li>
+<li>
+<p><code>--small</code><br>
+Use the <strong>smaller glove SVG visualization</strong> instead of the default large glove.<br>
+Example: <code>--small</code></p>
+</li>
+<li>
+<p><code>--output &lt;filename&gt;</code><br>
+Name of the output MP4 file (default: <code>tactile_overlay_cuda.mp4</code>).<br>
+Example: <code>--output my_tactile_video.mp4</code></p>
+</li>
+</ul>
+<h3>Requirements</h3>
+<ul>
+<li>You must provide <strong>at least one</strong> of <code>--left_h5</code> or <code>--right_h5</code>.</li>
+</ul>
+<h3>Example Commands</h3>
+<ol>
+<li>
+<p>Visualize the left glove only:</p>
+<pre><code class="language-bash">python createViz.py --left_h5 data/left.hdf5
+</code></pre>
+</li>
+<li>
+<p>Visualize both gloves and save to a custom file:</p>
+<pre><code class="language-bash">python createViz.py --left_h5 recordings/left.hdf5 --right_h5 recordings/right.hdf5 --output both_gloves.mp4
+</code></pre>
+</li>
+<li>
+<p>Use the smaller glove visualization:</p>
+<pre><code class="language-bash">python createViz.py --right_h5 recordings/right.hdf5 --small
+</code></pre>
+</li>
+</ol>
 
   </main>
   <footer class="site-footer">

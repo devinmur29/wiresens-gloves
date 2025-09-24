@@ -18,7 +18,7 @@ Before recording with your gloves, you’ll need to:
 If you already have a working set of gloves (you did not build them yourself), you can **skip straight to recording**:
 
 1. Clone and install [WiReSensBackend](https://github.com/devinmur29/WiReSensBackend).
-2. Plug the **receiver microcontroller** into your laptop.
+2. Plug the **receiver microcontroller** into your laptop and power the **transmitter microcontroller** (the one connected to the glove) either with a LiPo battery or by plugging it into a power source via USB cable.
 3. Activate your Python environment.
 4. Run port detection:
 
