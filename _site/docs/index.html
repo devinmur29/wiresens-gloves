@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation</title>
+  
+  <!-- Apple-style Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/assets/style.css">
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22><text y=%22203%22 font-size=%22224%22>🧤</text></svg>"
+  />
+</head>
+<body>
+  <header class="apple-header">
+    <nav class="apple-nav">
+      <div class="nav-logo">
+        <a href="/">OTG</a>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/datasets/" class="nav-link">Datasets</a>
+        <a href="/team/" class="nav-link">Team</a>
+        <a href="/request/" class="nav-link">Request</a>
+        <a href="/docs/" class="nav-link">Docs</a>
+      </div>
+      <div class="nav-icons">
+        <a href="https://github.com/devinmur29/wiresens-gloves" target="_blank" class="nav-icon" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://discord.gg/rfnFSd5m" target="_blank" class="nav-icon" aria-label="Discord">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="apple-main">
+    <h1>Documentation</h1>
+<p>Complete guide to designing, building, and using your OpenTouch Gloves.</p>
+<hr>
+<h2>Design Your Custom Glove</h2>
+<p>Use our jupyter notebook to make a custom design for your own hand: <a href="https://github.com/devinmur29/fpcb-glove-design">instructions and repository</a>.</p>
+<p>Details of the design algorithm are in our <a href="https://dl.acm.org/doi/10.1145/3706599.3720147">paper</a></p>
+<video autoplay muted loop playsinline>
+  <source src="../assets/automated.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<hr>
+<h2>Order Components</h2>
+<h3>Readout Circuit</h3>
+<p>The OpenTouch Gloves use a zero-potential scanning readout circuit (shown to <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924424798002040">reduce cross talk</a> between electrodes in resistive sensing arrays). You can order the circuits fully assembled (minus the header pins) from JLCPCB.</p>
+<ol>
+<li>Head to <a href="https://jlcpcb.com/">JLCPCB</a> and upload the gerber file: (<a href="/assets/16x16Feather.zip">download</a>)</li>
+</ol>
+<p><img src="/assets/add_gerber.png" alt="add gerber"></p>
+<ol start="2">
+<li>
+<p>Enter the number of boards you'd like to order under &quot;PCB Qty&quot; (you need one for each glove).</p>
+</li>
+<li>
+<p>The other default settings are fine. Scroll down to PCB Assembly. And select &quot;Standard&quot; for PCBA type and &quot;Both sides' for assembly side</p>
+</li>
+</ol>
+<p><img src="/assets/pcb_assembly.png" alt="assembly"></p>
+<ol start="4">
+<li>
+<p>Select desired build time and click &quot;Next&quot;</p>
+</li>
+<li>
+<p>Upload the Bill of Materials  (BOM) (<a href="/assets/bom.csv">download</a>) and Component Placement (CPL) (<a href="/assets/positions.csv">download</a>) files</p>
+</li>
+</ol>
+<p><img src="/assets/bom_cpl.png" alt="bom"></p>
+<ol start="6">
+<li>Review the matched parts, making sure all are selected and none are in shortfall.</li>
+</ol>
+<p>If any parts are in shortfall, you can either order them to your parts library (so that you may order the board when the components are in stock) or order them to your address and solder them yourself.  To add shortfall components to your part library, click the Search icon in the Matched Part Detail of the shortfall part.</p>
+<p>A window will show up with a list of parts matching the shortfall. Check that the first part patches the description, and click on it.</p>
+<p><img src="/assets/shortfall.png" alt="shortfall"></p>
+<p>Change the QTY to the desired number of components (at least covering what is in shortfall, but you can always order more to be safe) and preorder.</p>
+<p><img src="/assets/preorder.png" alt="preorder"></p>
+<ol start="7">
+<li>Click &quot;next&quot; on component placements, and on the quote and order tab select &quot;Sensor/Controller/Precision Instrument -&gt; Pressure Sensors&quot; for the product description. Click save to cart and complete order.</li>
+</ol>
+<p><img src="/assets/complete_order.png" alt="complete"></p>
+<h3>Flexible Printed Circuit Board (FPCB) Electrodes</h3>
+<p>The gloves use flexible PCBs (FPCBs) to route sensing electrodes along the contour of the hand. <strong>Two FPCBs are required per glove</strong>—one for the <strong>top array</strong> and one for the <strong>bottom array</strong>.<br>
+You must <strong>place two separate orders</strong>: one for the top PCB and one for the bottom PCB.</p>
+<p>Our reference designs are available in <strong>large</strong> and <strong>small</strong> sizes, or you can create your own using the design tool above.<br>
+We recommend using the <a href="https://www.pcbway.com/flexible.aspx">PCBWay Flex PCB Instant Quote Tool</a> to manufacture both top and bottom boards.</p>
+<h4>Order the Top PCB</h4>
+<ol>
+<li>
+<p>Open the Flex PCB Instant Quote Tool.</p>
+</li>
+<li>
+<p>Enter the manufacturing details for your size:</p>
+<ul>
+<li><strong>Large:</strong> <a href="/assets/large_pcb_top_details.pdf">download details (PDF)</a></li>
+<li><strong>Small:</strong> <a href="/assets/small_pcb_top_details.pdf">download details (PDF)</a><br>
+<em>(Follow the &quot;Special Request&quot; instructions exactly as listed in the PDF.)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>Quantity tip:</strong> The number you select equals the number of final sensors you'll have. For example, ordering <strong>2 top PCBs</strong> yields enough for <strong>2 sensors</strong> (one glove pair).<br>
+<img src="/assets/specify_details.png" alt="Specify details"></p>
+</li>
+<li>
+<p>If you want ready-to-use PCBs, add <strong>assembly service</strong>. For top PCBs, <strong>components are assembled on the bottom side</strong>.<br>
+<img src="/assets/assembly.png" alt="Assembly"></p>
+</li>
+<li>
+<p>Click <strong>Calculate</strong>, select your shipping speed, and save the order to your cart.<br>
+<img src="/assets/calculate.png" alt="Save to cart"></p>
+</li>
+<li>
+<p>Upload the required files for your chosen size:</p>
+<ul>
+<li><strong>Gerbers:</strong> <a href="/assets/Large_FPCB_Top_Gerbers.zip">Large</a> | <a href="/assets/Small_FPCB_Top_Gerbers.zip">Small</a></li>
+<li><strong>BOM:</strong> <a href="/assets/flex_bom.xlsx">Download</a></li>
+<li><strong>Centroid:</strong> <a href="/assets/large_top.pos">Large</a> | <a href="/assets/small_top.pos">Small</a><br>
+<img src="/assets/upload_files.png" alt="Upload files"></li>
+</ul>
+</li>
+<li>
+<p>Once all files are uploaded, click <strong>Submit Order Now</strong>.</p>
+</li>
+</ol>
+<h4>Order the Bottom PCB</h4>
+<p>Repeat the same process, but with <strong>bottom PCB details and files</strong>:</p>
+<ul>
+<li><strong>Manufacturing details:</strong> <a href="/assets/large_pcb_bot_details.pdf">Large</a> | <a href="/assets/small_pcb_bot_details.pdf">Small</a></li>
+<li><strong>Assembly side:</strong> <strong>Top</strong></li>
+<li><strong>Gerbers:</strong> <a href="/assets/Large_FPCB_Bot_Gerbers.zip">Large</a> | <a href="/assets/Small_FPCB_Bot_Gerbers.zip">Small</a></li>
+<li><strong>BOM:</strong> <a href="/assets/flex_bom.xlsx">Download</a></li>
+<li><strong>Centroid:</strong> <a href="/assets/large_back.pos">Large</a> | <a href="/assets/small_bot.pos">Small</a></li>
+</ul>
+<h3>Other Materials for Assembly</h3>
+<p>For the readout circuit:</p>
+<ul>
+<li><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/3591/8119805?gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=20243136172&amp;gbraid=0AAAAADrbLlgIO8C_ilnVVgWgsCbx8uOy1&amp;gclid=CjwKCAjwwNbEBhBpEiwAFYLtGMsl5UhCbYTguXWj6P3x7uX0yz5KJd8kKBPR7fHwGWJzBXyPuz6oORoCrzEQAvD_BwE">Adafruit Huzzah ESP32 Feather Board</a> - If operating wirelessly, two are needed per one glove.</li>
+<li><a href="https://www.amazon.com/2-54mm-Stright-Female-Single-Connector/dp/B0DYYL6CQF?gQT=1">2.54 mm header pins</a> (for connecting to the ESP32 Microcontroller)</li>
+<li><a href="https://www.amazon.com/dp/B07RY9QZ4Q">0.5 mm Pitch Flex Cables (16-pin)</a> (for connecting to the sensor. 2 needed per glove.)</li>
+<li><a href="https://www.matterhackers.com/store/l/pro-series-pla/sk/MY6C8H7E">PLA Filament</a> (for printing the circuit enclosure)</li>
+<li><a href="https://www.amazon.com/VELCRO-Brand-ONE-WRAP-Double-Sided-Multi-Purpose/dp/B00JWU77N2/ref=sr_1_11?crid=1D6ZL1G7ND6Z5&amp;dib=eyJ2IjoiMSJ9.-ycYKzOndCCCo7OcaxsPn6GhyrddOLFoIcQyazfgWO7SVIA75XHtZBpQGx_JMi4wTVHZvnfa0gvC0lsRa9C2P4y6aCsHLD4FUdbySjZDON7TTznO8knROgZEPL1bII_-4wLK7bIxW_SzHMWVUY2ktHyXhrBMDMYBo70kYNMIoJJg82pmGvEUe3tB90TKeoABJuoY0-JS69h-A6MigTCtb3Z2ZdEwhlvzsE8bxezqwRPE-a1_edVr-PMw7uje8zeTHjqd_-KnGX8ApM-3Q9KCpZ_BygR95a3yvVvYuPOeExY.F-Git40A0vEgHGfnzXMoIRJ3LJ_HachBhDROv_GkK2o&amp;dib_tag=se&amp;keywords=amazon%2Bvelcro%2Broll&amp;qid=1754663856&amp;sprefix=amazon%2Bvelcro%2Broll%2Caps%2C102&amp;sr=8-11&amp;th=1">Velcro Wrist Strap</a> (one per glove)</li>
+<li><a href="https://www.mouser.com/ProductDetail/Adafruit/1578?qs=GURawfaeGuBBv%2Fo5AsyERQ%3D%3D">3.7v LiPo Batteries</a> (one per glove)</li>
+</ul>
+<p>For the sensor:</p>
+<ul>
+<li><a href="https://www.mcmaster.com/catalog/131/4075/9010K51">Adhesive-Backed Silicone Rubber (McMaster 9010K51)</a>. A 24&quot; x 24&quot; sheet makes about 4 sensors (two pairs of gloves)</li>
+<li><a href="https://www.testequity.com/product/105ST1704-1704-36X150?gad_source=1&amp;gad_campaignid=15361162544&amp;gbraid=0AAAAACbfxe3enEdoGNHWxGsmpIO1VT7L9&amp;gclid=CjwKCAjwwNbEBhBpEiwAFYLtGLfEWRpY1I3_rKat3TOYgGDo0PvJwmjR_XOuapeyblOQraFduUomABoC7JEQAvD_BwE">Pressure-sensitive Conductive Sheet (Velostat)</a></li>
+<li><a href="https://www.amazon.com/dp/B092HM55SQ?ref=ppx_yo2ov_dt_b_fed_asin_title&amp;th=1">Anti-slip Gloves</a></li>
+<li><a href="https://www.amazon.com/GH1200-Brush-Applicator-Nozzle-Cyanoacrylate/dp/B0D9SR1XNP/ref=sr_1_3?dib=eyJ2IjoiMSJ9.XOjNPA5U1xDtBJUZWk7DHXejkpRsMFpxCZxejko5J5Tjvt_lrNILVLFK5RsFqUpz4QOA_ex2JyfQAYZJL-kKh9f3UIBBF4qseMsiLeo3JbH5UcLUeDwVSA2y3jMWUKmXs42pgt-5_zETAYzSXW7lBNhx_giOEf0A9kZz1F1MKeW-S_FHVVE_SFYUwWfsyemD0vOR9w5VDMar2zsSOmmtOpC6IoHWzX90ZB7kvMe8gFY.Bf2M33syK1qe436yDlzgt2DI8hMu6ps5K2PSACJ_9cw&amp;dib_tag=se&amp;hvadid=548236050385&amp;hvdev=c&amp;hvexpln=0&amp;hvlocphy=9002000&amp;hvnetw=g&amp;hvocijid=14014353149079918094--&amp;hvqmt=e&amp;hvrand=14014353149079918094&amp;hvtargid=kwd-1183129925929&amp;hydadcr=29474_10168008&amp;keywords=super+glue+on+amazon&amp;mcid=14a6ea32bba73e9387210ce40e1804f5&amp;qid=1754664474&amp;sr=8-3">Super Glue</a></li>
+</ul>
+<hr>
+<h2>Manufacturing + Assembly Guide</h2>
+<p>Before starting, make sure you've completed the ordering steps above to obtain all required materials. A visual overview of the necessary materials is shown below:</p>
+<p><img src="/assets/manufacturing.png" alt="manufacturing"></p>
+<p>To build the gloves, you will need access to:</p>
+<ul>
+<li>A <strong>laser cutter</strong> (CO₂ recommended)</li>
+<li>A <strong>3D printer</strong> (PLA filament recommended)</li>
+</ul>
+<p>If you do not have access to these tools, you may use external vendors. We provide examples for laser cutting and 3D printing in the relevant sections below.</p>
+<h3>Step 1: Laser Cut Supporting Layers</h3>
+<video autoplay muted loop playsinline>
+  <source src="../assets/LaserCut.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<p>You will cut <strong>two adhesive-backed silicone rubber layers</strong> and <strong>one Velostat layer</strong>.</p>
+<p>If you don't have a laser cutter, you can outsource the job to:</p>
+<ul>
+<li><a href="https://www.sendcutsend.com">SendCutSend (rubbers/plastics)</a></li>
+<li><a href="https://www.ponoko.com">Ponoko (small-scale fabrication)</a></li>
+</ul>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Download the appropriate SVG outline:</p>
+<ul>
+<li><a href="/assets/smallGloveCut.svg">Small Glove Cut</a></li>
+<li><a href="/assets/largeGloveCut.svg">Large Glove Cut</a></li>
+</ul>
+</li>
+<li>
+<p>Open the SVG in your laser cutter software. Ensure the document units are set to <strong>millimeters (mm)</strong>. Verify the dimensions:</p>
+<ul>
+<li>Small outline height: <strong>178.17 mm</strong></li>
+<li>Large outline height: <strong>209.75 mm</strong></li>
+</ul>
+<p><img src="/assets/checkdims.png" alt="check dimensions"></p>
+</li>
+<li>
+<p>Refer to <a href="/assets/lasercutting.txt"><code>lasercutting.txt</code></a> for recommended <strong>power, speed, and frequency settings</strong>.</p>
+</li>
+<li>
+<p>Cut the following:</p>
+<ul>
+<li>
+<p><strong>Two silicone rubber layers:</strong></p>
+<ul>
+<li>One in the default orientation</li>
+<li>One mirrored horizontally</li>
+</ul>
+</li>
+<li>
+<p><strong>One Velostat layer</strong></p>
+</li>
+</ul>
+</li>
+</ol>
+<h3>Step 2: 3D Print Enclosure and Alignment Guide</h3>
+<p><img src="/assets/housing_prusa.png" alt="housing img"></p>
+<p>If you don't have a 3d printer, you can outsource the job to <a href="https://www.xometry.com/capabilities/3d-printing-service/pla/">Xometry</a></p>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Download the STL files:</p>
+<ul>
+<li>Enclosure (both files needed): <a href="/assets/pcbhousingtop.stl">Top</a>, <a href="/assets/pcbhousingbottom.stl">Bottom</a></li>
+<li>Alignment guide (choose the one for your size): <a href="/assets/largeGloveNestSized.stl">Large</a>, <a href="/assets/gloveSmallNestSized.stl">Small</a></li>
+</ul>
+</li>
+<li>
+<p>Print using <strong>PLA filament</strong>.</p>
+<ul>
+<li>Add supports (automatic painting for overhang &gt; 25%  is sufficient).</li>
+</ul>
+</li>
+</ol>
+<h3>Step 3: Align Sensor Layers and Attach Cables</h3>
+<p>⚠️ This is the <strong>most delicate step</strong>. Work carefully to avoid damaging the layers.</p>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Place one <strong>silicone rubber PCB layer</strong> (adhesive side up) into the alignment nest.</p>
+<ul>
+<li>Remove adhesive backing.</li>
+<li>Place the Velostat layer on top and press along the edges.</li>
+<li>Remove the two-layer stack from the nest.</li>
+</ul>
+</li>
+<li>
+<p>Flip the nest over. Place the <strong>second PCB layer</strong> adhesive side up.</p>
+<ul>
+<li>Remove adhesive backing.</li>
+<li>Place the two-layer stack (from step 1) on top, Velostat side down.</li>
+<li>Press edges to seal. Remove the three-layer stack.</li>
+</ul>
+</li>
+<li>
+<p>Place an adhesive-backed silicone rubber layer into the nest, adhesive side up.</p>
+<ul>
+<li>Remove backing.</li>
+<li>Place the three-layer stack on top. Press edges to seal. Remove four-layer stack.</li>
+</ul>
+</li>
+<li>
+<p>Flip the nest. Place the <strong>second silicone rubber layer</strong> adhesive side up.</p>
+<ul>
+<li>Remove backing.</li>
+<li>Place the four-layer stack PCB side down. Press edges to seal. Remove the final <strong>five-layer sensor assembly</strong>.</li>
+</ul>
+</li>
+<li>
+<p>Locate the flex connectors on the top and bottom sensor layers.</p>
+<ul>
+<li>Gently flip them up, insert a flex cable into each connector, then flip down to lock.</li>
+</ul>
+</li>
+</ol>
+<h3>Step 4: Glue Sensor into Glove</h3>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Turn the glove <strong>inside out</strong> and wear it, with the grippy side touching your palm.</p>
+</li>
+<li>
+<p>Place the sensor on the table in the same orientation as your hand. You can verify the orientation by placing the hand wearing the glove onto the sensor and making sure the thumbs and pinky fingers touch.</p>
+</li>
+<li>
+<p>Apply <strong>super glue</strong> to the <strong>tips of each sensor finger</strong>.</p>
+<ul>
+<li>Touch the glove fingertips to the glued sensor tips.</li>
+<li>Hold in place for ~45 seconds.</li>
+</ul>
+</li>
+<li>
+<p>Remove the glove, then flip it inside out again so that the sensor is now inside.</p>
+</li>
+</ol>
+<h3>Step 5: Connect Glove to Readout Circuit</h3>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Solder the female header pins onto the <strong>same side of the readout circuit</strong> that contains the flex cable connectors.</p>
+<ul>
+<li>Insert the Adafruit Feather ESP32 microcontroller into the headers, aligning with the <strong>back pins</strong> (some pins on USB port side will hang free - this is expected).</li>
+</ul>
+</li>
+<li>
+<p>Place the glove <strong>grippy side up</strong> on the table.</p>
+</li>
+<li>
+<p>Thread each flex cable through the corresponding slots in the 3D-printed enclosure.</p>
+</li>
+<li>
+<p>Connect the flex cables to the readout circuit's flex connectors.</p>
+</li>
+<li>
+<p>Fit the readout circuit firmly into the enclosure base and close the lid.</p>
+</li>
+<li>
+<p>Flip the enclosure over and thread a <strong>Velcro armband</strong> through the bottom slots for secure attachment.</p>
+</li>
+</ol>
+<hr>
+<h2>Recording Data</h2>
+<p>Before recording with your gloves, you'll need to:</p>
+<ol>
+<li>Install the required software and firmware.</li>
+<li>Upload firmware to your microcontrollers.</li>
+<li>Configure the devices using the backend and GUI tools.</li>
+</ol>
+<h3>🚀 Quick Start (For Pre-Assembled Gloves)</h3>
+<p>If you already have a working set of gloves (you did not build them yourself), you can <strong>skip straight to recording</strong>:</p>
+<ol>
+<li>
+<p>Clone and install <a href="https://github.com/devinmur29/WiReSensBackend">WiReSensBackend</a>.</p>
+</li>
+<li>
+<p>Plug the <strong>receiver microcontroller</strong> into your laptop and power the <strong>transmitter microcontroller</strong> (the one connected to the glove) either with a LiPo battery or by plugging it into a power source via USB cable.</p>
+</li>
+<li>
+<p>Activate your Python environment.</p>
+</li>
+<li>
+<p>Run port detection:</p>
+<pre><code class="language-bash">python autoDetectPort.py [--small] [--left] [--right]
+</code></pre>
+<ul>
+<li><code>--small</code> = if using small gloves</li>
+<li><code>--left</code> / <code>--right</code> = if recording from only one glove</li>
+</ul>
+</li>
+<li>
+<p>If successful, you'll see:</p>
+<pre><code>✅ Success: Config file used and ports discovered.
+</code></pre>
+</li>
+<li>
+<p>Start recording:</p>
+<pre><code class="language-bash">python recordOnly.py [--small] [--left] [--right]
+</code></pre>
+</li>
+</ol>
+<p>👉 That's it! You're ready to record.<br>
+👉 If you want to calibrate your gloves or use the Web GUI, continue with the sections below.</p>
+<h3>Install Software</h3>
+<p>Follow the installation instructions from the following repositories:</p>
+<ul>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiSensToolkit/tree/main">WiSensToolkit</a>:</strong> Firmware for the microcontrollers</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiReSensBackend">WiReSensBackend</a>:</strong> Python library for interfacing with sensors</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/devinmur29/WiReSensWeb">WiReSensWeb</a> (Optional):</strong> Real-time visualizer and GUI.</p>
+<ul>
+<li>Use it online at <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a></li>
+<li>Or set it up locally for offline access.</li>
+</ul>
+</li>
+</ul>
+<h3>Upload Firmware</h3>
+<p><em>(skip if gloves already shipped pre-flashed)</em></p>
+<h4>Transmitter vs. Receiver</h4>
+<ul>
+<li><strong>Transmitter:</strong> ESP32 connected to the readout circuit and glove sensor via flex cables.</li>
+<li><strong>Receiver:</strong> Standalone ESP32 that receives wireless data from the transmitter and forwards it to your laptop.</li>
+</ul>
+<p>👉 If using <strong>ESP-NOW (recommended: fastest, longest range, most portable)</strong>, upload firmware to <strong>both</strong> transmitter and receiver.<br>
+👉 If using <strong>USB-Serial, WiFi, or Bluetooth</strong>, upload firmware to the <strong>transmitter only</strong>.</p>
+<h4>Upload Receiver Firmware</h4>
+<ol>
+<li>
+<p>Connect an ESP32 (receiver) to your laptop via USB.</p>
+</li>
+<li>
+<p>In VSCode, open the <strong>WiSensToolkit</strong> folder.</p>
+<ul>
+<li>Set the serial port: <code>Ctrl + Shift + P</code> → search for <code>pioarduino: set project port</code> → select the port (e.g., <em>CP210x USB to UART Bridge</em>).<br>
+<img src="/assets/setport1.png" alt="select port 1"><br>
+<img src="/assets/setport2.png" alt="select port 2"></li>
+</ul>
+</li>
+<li>
+<p>Open <code>platformio.ini</code> and set:</p>
+<pre><code>build_src_filter = +&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; -&lt;noCalibrate.cpp&gt;
+</code></pre>
+</li>
+<li>
+<p>Upload with <code>pioarduino: Upload and monitor</code>.<br>
+<img src="/assets/uploadFirmware.png" alt="upload"></p>
+</li>
+<li>
+<p>In the serial monitor, copy the receiver's MAC address and convert each hex pair to decimal (use <a href="https://www.rapidtables.com/convert/number/hex-to-decimal.html">this converter</a>).<br>
+Example: <code>14:2b:2f:ca:6b:80</code> → <code>20:43:47:202:107:128</code><br>
+<img src="/assets/macAddress.png" alt="mac"></p>
+</li>
+<li>
+<p>Disconnect the receiver.</p>
+</li>
+</ol>
+<h4>Upload Transmitter Firmware</h4>
+<ol>
+<li>
+<p>Connect the ESP32 attached to the glove readout circuit.</p>
+</li>
+<li>
+<p>In <code>platformio.ini</code>, set:</p>
+<pre><code>build_src_filter = -&lt;espReceive.cpp&gt; -&lt;scanArray.cpp&gt; +&lt;noCalibrate.cpp&gt;
+</code></pre>
+</li>
+<li>
+<p>Upload with the same steps as the receiver.</p>
+</li>
+</ol>
+<h3>Configure Transmitter</h3>
+<p>Configuration uses <strong>WiReSensBackend</strong> and the <strong>Web GUI</strong>:</p>
+<ol>
+<li>
+<p>Keep the transmitter connected via USB.</p>
+<ul>
+<li>
+<p>Start the backend:</p>
+<pre><code class="language-bash">python startBackend.py
+</code></pre>
+</li>
+<li>
+<p>Open the GUI: <a href="https://wi-re-sens-web.vercel.app/">https://wi-re-sens-web.vercel.app/</a> (or <code>localhost:3000</code> if local).</p>
+</li>
+</ul>
+</li>
+<li>
+<p>In the GUI, click <strong>Load Config</strong> and select the JSON file from the backend's <code>configs</code> folder (e.g., <code>oneGloveTransmitter{Left|Right}.json</code>).<br>
+<img src="/assets/loadConfig.png" alt="load config"></p>
+</li>
+<li>
+<p>Click the <strong>Wireless Comms (🛜)</strong> button and paste the converted decimal MAC address from the receiver step. Save settings.<br>
+<img src="/assets/macAddressnew.png" alt="mac address"></p>
+</li>
+<li>
+<p>Open the <strong>Device Panel → Edit Device</strong>, set the serial port to the transmitter's port, and click <strong>Program Device</strong>.<br>
+<img src="/assets/programDevice.png" alt="program device"></p>
+</li>
+<li>
+<p>The transmitter can now run on USB or a LiPo battery.</p>
+</li>
+</ol>
+<h3>Recording via Web GUI</h3>
+<ol>
+<li>Connect the <strong>receiver</strong> to your laptop.</li>
+<li>Load the receiver config JSON (e.g., <code>oneGloveSerialReceiver{Left|Right}{Large|Small}.json</code>).</li>
+<li>In the device panel, set the receiver's serial port and click <strong>Program Device</strong>.</li>
+<li>Click <strong>Record</strong> in the GUI.</li>
+</ol>
+<h3>Calibrating the Gloves</h3>
+<ol>
+<li>
+<p>Ensure both transmitter and receiver are plugged in.</p>
+</li>
+<li>
+<p>Install the <strong>Serial Monitor</strong> extension for VSCode.<br>
+<img src="/assets/serialmonitor.png" alt="serial monitor"></p>
+</li>
+<li>
+<p>In the GUI, switch to <strong>Default Visualization</strong> and start recording to see glove signals.</p>
+</li>
+<li>
+<p>In the serial monitor, connect to the <strong>transmitter's port</strong> at <strong>250000 baud</strong>.<br>
+<img src="/assets/serialsettings.png" alt="serial settings"></p>
+</li>
+<li>
+<p><strong>Noise Calibration:</strong></p>
+<ul>
+<li>Type <code>noise</code> and press Enter.</li>
+<li>Wait 1 min (no pressure needed). You'll see &quot;finished noise calibration&quot; when done.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sensitivity Calibration:</strong></p>
+<ul>
+<li>Type <code>mins</code> and press Enter.</li>
+<li>Apply max pressure to every area of the glove until signals saturate (≈5 min).</li>
+<li>Type <code>stopMins</code> when finished.</li>
+</ul>
+</li>
+<li>
+<p>Reset the transmitter (button press or unplug/replug). Data is now calibrated.</p>
+</li>
+</ol>
+<h3>Recording via Backend (Headless)</h3>
+<ol>
+<li>
+<p>In <strong>WiReSensBackend</strong>, activate your Python environment.</p>
+</li>
+<li>
+<p>With receiver microcontrollers connected to your laptop and transmitter microcontrollers powered, run port detection:</p>
+<pre><code class="language-bash">python autoDetectPort.py [--small] [--left] [--right]
+</code></pre>
+<ul>
+<li>
+<p><code>--small</code> = using small gloves</p>
+</li>
+<li>
+<p><code>--left</code> / <code>--right</code> = only record one glove</p>
+</li>
+<li>
+<p>Success message:</p>
+<pre><code>✅ Success: Config file used and ports discovered.
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p>Record:</p>
+<pre><code class="language-bash">python recordOnly.py [--small] [--left] [--right]
+</code></pre>
+</li>
+</ol>
+<h3>Creating MP4 Videos of Tactile Recordings</h3>
+<p>The script <code>createViz.py</code> generates an MP4 visualization of tactile recordings from one or both glove HDF5 files.</p>
+<h4>Usage</h4>
+<pre><code class="language-bash">python createViz.py [--left_h5 LEFT_FILE] [--right_h5 RIGHT_FILE] [--small] [--output OUTPUT_FILE]
+</code></pre>
+<h4>Arguments</h4>
+<ul>
+<li>
+<p><code>--left_h5 &lt;path&gt;</code><br>
+Path to the HDF5 file for the <strong>left glove</strong>.<br>
+Example: <code>--left_h5 recordings/left_glove.hdf5</code></p>
+</li>
+<li>
+<p><code>--right_h5 &lt;path&gt;</code><br>
+Path to the HDF5 file for the <strong>right glove</strong>.<br>
+Example: <code>--right_h5 recordings/right_glove.hdf5</code></p>
+</li>
+<li>
+<p><code>--small</code><br>
+Use the <strong>smaller glove SVG visualization</strong> instead of the default large glove.<br>
+Example: <code>--small</code></p>
+</li>
+<li>
+<p><code>--output &lt;filename&gt;</code><br>
+Name of the output MP4 file (default: <code>tactile_overlay_cuda.mp4</code>).<br>
+Example: <code>--output my_tactile_video.mp4</code></p>
+</li>
+</ul>
+<h4>Requirements</h4>
+<ul>
+<li>You must provide <strong>at least one</strong> of <code>--left_h5</code> or <code>--right_h5</code>.</li>
+</ul>
+<h4>Example Commands</h4>
+<ol>
+<li>
+<p>Visualize the left glove only:</p>
+<pre><code class="language-bash">python createViz.py --left_h5 data/left.hdf5
+</code></pre>
+</li>
+<li>
+<p>Visualize both gloves and save to a custom file:</p>
+<pre><code class="language-bash">python createViz.py --left_h5 recordings/left.hdf5 --right_h5 recordings/right.hdf5 --output both_gloves.mp4
+</code></pre>
+</li>
+<li>
+<p>Use the smaller glove visualization:</p>
+<pre><code class="language-bash">python createViz.py --right_h5 recordings/right.hdf5 --small
+</code></pre>
+</li>
+</ol>
+
+  </main>
+  <footer class="apple-footer">
+    <div class="footer-content">
+      <p>&copy; <span id="year"></span> Devin Murphy. Code and Hardware Open-source under MIT License — please credit the authors.</p>
+    </div>
+  </footer>
+</body>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  
+  // Active nav link highlighting
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPath || 
+        (currentPath !== '/' && currentPath.startsWith(link.getAttribute('href')) && link.getAttribute('href') !== '/')) {
+      link.classList.add('active');
+    }
+  });
+</script>
+</html> 

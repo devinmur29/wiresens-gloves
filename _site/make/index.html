@@ -3,38 +3,329 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Make Your Own Design</title>
+  <title>Make Your WiReSens Glove</title>
+  
+  <!-- Apple-style Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="/assets/style.css">
   <link
     rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22><text y=%22203%22 font-size=%22224%22>🧤</text></svg>"
-/>
+  />
 </head>
 <body>
-  <header class="site-header">
-    <nav class="main-nav">
-      <a href="/">Home</a>
-      <a href="/order/">Order Our Designs</a>
-      <a href="/make/">Make your own Design</a>
-      <a href="/manufacturing/">Manufacturing + Assembly Guide</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeC9ZYmYzShO8EN6ykx-N-RFPJFUGItifUeHzMZDMI_j6rxug/viewform?usp=sharing&ouid=103426511521560236772" target="_blank">Request Pre-Made Kit</a>
-      <a href="/recording/">Recording Instructions</a>
+  <header class="apple-header">
+    <nav class="apple-nav">
+      <div class="nav-logo">
+        <a href="/">OpenTouch</a>
+      </div>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/docs/" class="nav-link">Docs</a>
+        <a href="/team/" class="nav-link">Team</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeC9ZYmYzShO8EN6ykx-N-RFPJFUGItifUeHzMZDMI_j6rxug/viewform?usp=sharing&ouid=103426511521560236772" target="_blank" class="nav-link">Request</a>
+      </div>
     </nav>
   </header>
-  <main class="site-main">
-    <h1>Make Your Own Design</h1>
+  <main class="apple-main">
+    <h1>Make Your WiReSens Glove</h1>
+<h2>Design Your Custom Glove</h2>
 <p>Use our jupyter notebook to make a custom design for your own hand: <a href="https://github.com/devinmur29/fpcb-glove-design">instructions and repository</a>.</p>
 <p>Details of the design algorithm are in our <a href="https://dl.acm.org/doi/10.1145/3706599.3720147">paper</a></p>
 <video autoplay muted loop playsinline>
   <source src="../assets/automated.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
+<hr>
+<h2>Order Components</h2>
+<h3>Readout Circuit</h3>
+<p>The WiReSens Gloves use a zero-potential scanning readout circuit (shown to <a href="https://www.sciencedirect.com/science/article/abs/pii/S0924424798002040">reduce cross talk</a> between electrodes in resistive sensing arrays). You can order the circuits fully assembled (minus the header pins) from JLCPCB.</p>
+<ol>
+<li>Head to <a href="https://jlcpcb.com/">JLCPCB</a> and upload the gerber file: (<a href="/assets/16x16Feather.zip">download</a>)</li>
+</ol>
+<p><img src="/assets/add_gerber.png" alt="add gerber"></p>
+<ol start="2">
+<li>
+<p>Enter the number of boards you'd like to order under &quot;PCB Qty&quot; (you need one for each glove).</p>
+</li>
+<li>
+<p>The other default settings are fine. Scroll down to PCB Assembly. And select &quot;Standard&quot; for PCBA type and &quot;Both sides' for assembly side</p>
+</li>
+</ol>
+<p><img src="/assets/pcb_assembly.png" alt="assembly"></p>
+<ol start="4">
+<li>
+<p>Select desired build time and click &quot;Next&quot;</p>
+</li>
+<li>
+<p>Upload the Bill of Materials  (BOM) (<a href="/assets/bom.csv">download</a>) and Component Placement (CPL) (<a href="/assets/positions.csv">download</a>) files</p>
+</li>
+</ol>
+<p><img src="/assets/bom_cpl.png" alt="bom"></p>
+<ol start="6">
+<li>Review the matched parts, making sure all are selected and none are in shortfall.</li>
+</ol>
+<p>If any parts are in shortfall, you can either order them to your parts library (so that you may order the board when the components are in stock) or order them to your address and solder them yourself.  To add shortfall components to your part library, click the Search icon in the Matched Part Detail of the shortfall part.</p>
+<p>A window will show up with a list of parts matching the shortfall. Check that the first part patches the description, and click on it.</p>
+<p><img src="/assets/shortfall.png" alt="shortfall"></p>
+<p>Change the QTY to the desired number of components (at least covering what is in shortfall, but you can always order more to be safe) and preorder.</p>
+<p><img src="/assets/preorder.png" alt="preorder"></p>
+<ol start="7">
+<li>Click &quot;next&quot; on component placements, and on the quote and order tab select &quot;Sensor/Controller/Precision Instrument -&gt; Pressure Sensors&quot; for the product description. Click save to cart and complete order.</li>
+</ol>
+<p><img src="/assets/complete_order.png" alt="complete"></p>
+<h3>Flexible Printed Circuit Board (FPCB) Electrodes</h3>
+<p>The gloves use flexible PCBs (FPCBs) to route sensing electrodes along the contour of the hand. <strong>Two FPCBs are required per glove</strong>—one for the <strong>top array</strong> and one for the <strong>bottom array</strong>.<br>
+You must <strong>place two separate orders</strong>: one for the top PCB and one for the bottom PCB.</p>
+<p>Our reference designs are available in <strong>large</strong> and <strong>small</strong> sizes, or you can create your own using the design tool above.<br>
+We recommend using the <a href="https://www.pcbway.com/flexible.aspx">PCBWay Flex PCB Instant Quote Tool</a> to manufacture both top and bottom boards.</p>
+<h4>Order the Top PCB</h4>
+<ol>
+<li>
+<p>Open the Flex PCB Instant Quote Tool.</p>
+</li>
+<li>
+<p>Enter the manufacturing details for your size:</p>
+<ul>
+<li><strong>Large:</strong> <a href="/assets/large_pcb_top_details.pdf">download details (PDF)</a></li>
+<li><strong>Small:</strong> <a href="/assets/small_pcb_top_details.pdf">download details (PDF)</a><br>
+<em>(Follow the &quot;Special Request&quot; instructions exactly as listed in the PDF.)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>Quantity tip:</strong> The number you select equals the number of final sensors you'll have. For example, ordering <strong>2 top PCBs</strong> yields enough for <strong>2 sensors</strong> (one glove pair).<br>
+<img src="/assets/specify_details.png" alt="Specify details"></p>
+</li>
+<li>
+<p>If you want ready-to-use PCBs, add <strong>assembly service</strong>. For top PCBs, <strong>components are assembled on the bottom side</strong>.<br>
+<img src="/assets/assembly.png" alt="Assembly"></p>
+</li>
+<li>
+<p>Click <strong>Calculate</strong>, select your shipping speed, and save the order to your cart.<br>
+<img src="/assets/calculate.png" alt="Save to cart"></p>
+</li>
+<li>
+<p>Upload the required files for your chosen size:</p>
+<ul>
+<li><strong>Gerbers:</strong> <a href="/assets/Large_FPCB_Top_Gerbers.zip">Large</a> | <a href="/assets/Small_FPCB_Top_Gerbers.zip">Small</a></li>
+<li><strong>BOM:</strong> <a href="/assets/flex_bom.xlsx">Download</a></li>
+<li><strong>Centroid:</strong> <a href="/assets/large_top.pos">Large</a> | <a href="/assets/small_top.pos">Small</a><br>
+<img src="/assets/upload_files.png" alt="Upload files"></li>
+</ul>
+</li>
+<li>
+<p>Once all files are uploaded, click <strong>Submit Order Now</strong>.</p>
+</li>
+</ol>
+<h4>Order the Bottom PCB</h4>
+<p>Repeat the same process, but with <strong>bottom PCB details and files</strong>:</p>
+<ul>
+<li><strong>Manufacturing details:</strong> <a href="/assets/large_pcb_bot_details.pdf">Large</a> | <a href="/assets/small_pcb_bot_details.pdf">Small</a></li>
+<li><strong>Assembly side:</strong> <strong>Top</strong></li>
+<li><strong>Gerbers:</strong> <a href="/assets/Large_FPCB_Bot_Gerbers.zip">Large</a> | <a href="/assets/Small_FPCB_Bot_Gerbers.zip">Small</a></li>
+<li><strong>BOM:</strong> <a href="/assets/flex_bom.xlsx">Download</a></li>
+<li><strong>Centroid:</strong> <a href="/assets/large_back.pos">Large</a> | <a href="/assets/small_bot.pos">Small</a></li>
+</ul>
+<h3>Other Materials for Assembly</h3>
+<p>For the readout circuit:</p>
+<ul>
+<li><a href="https://www.digikey.com/en/products/detail/adafruit-industries-llc/3591/8119805?gclsrc=aw.ds&amp;gad_source=1&amp;gad_campaignid=20243136172&amp;gbraid=0AAAAADrbLlgIO8C_ilnVVgWgsCbx8uOy1&amp;gclid=CjwKCAjwwNbEBhBpEiwAFYLtGMsl5UhCbYTguXWj6P3x7uX0yz5KJd8kKBPR7fHwGWJzBXyPuz6oORoCrzEQAvD_BwE">Adafruit Huzzah ESP32 Feather Board</a> - If operating wirelessly, two are needed per one glove.</li>
+<li><a href="https://www.amazon.com/2-54mm-Stright-Female-Single-Connector/dp/B0DYYL6CQF?gQT=1">2.54 mm header pins</a> (for connecting to the ESP32 Microcontroller)</li>
+<li><a href="https://www.amazon.com/dp/B07RY9QZ4Q">0.5 mm Pitch Flex Cables (16-pin)</a> (for connecting to the sensor. 2 needed per glove.)</li>
+<li><a href="https://www.matterhackers.com/store/l/pro-series-pla/sk/MY6C8H7E">PLA Filament</a> (for printing the circuit enclosure)</li>
+<li><a href="https://www.amazon.com/VELCRO-Brand-ONE-WRAP-Double-Sided-Multi-Purpose/dp/B00JWU77N2/ref=sr_1_11?crid=1D6ZL1G7ND6Z5&amp;dib=eyJ2IjoiMSJ9.-ycYKzOndCCCo7OcaxsPn6GhyrddOLFoIcQyazfgWO7SVIA75XHtZBpQGx_JMi4wTVHZvnfa0gvC0lsRa9C2P4y6aCsHLD4FUdbySjZDON7TTznO8knROgZEPL1bII_-4wLK7bIxW_SzHMWVUY2ktHyXhrBMDMYBo70kYNMIoJJg82pmGvEUe3tB90TKeoABJuoY0-JS69h-A6MigTCtb3Z2ZdEwhlvzsE8bxezqwRPE-a1_edVr-PMw7uje8zeTHjqd_-KnGX8ApM-3Q9KCpZ_BygR95a3yvVvYuPOeExY.F-Git40A0vEgHGfnzXMoIRJ3LJ_HachBhDROv_GkK2o&amp;dib_tag=se&amp;keywords=amazon%2Bvelcro%2Broll&amp;qid=1754663856&amp;sprefix=amazon%2Bvelcro%2Broll%2Caps%2C102&amp;sr=8-11&amp;th=1">Velcro Wrist Strap</a> (one per glove)</li>
+<li><a href="https://www.mouser.com/ProductDetail/Adafruit/1578?qs=GURawfaeGuBBv%2Fo5AsyERQ%3D%3D">3.7v LiPo Batteries</a> (one per glove)</li>
+</ul>
+<p>For the sensor:</p>
+<ul>
+<li><a href="https://www.mcmaster.com/catalog/131/4075/9010K51">Adhesive-Backed Silicone Rubber (McMaster 9010K51)</a>. A 24&quot; x 24&quot; sheet makes about 4 sensors (two pairs of gloves)</li>
+<li><a href="https://www.testequity.com/product/105ST1704-1704-36X150?gad_source=1&amp;gad_campaignid=15361162544&amp;gbraid=0AAAAACbfxe3enEdoGNHWxGsmpIO1VT7L9&amp;gclid=CjwKCAjwwNbEBhBpEiwAFYLtGLfEWRpY1I3_rKat3TOYgGDo0PvJwmjR_XOuapeyblOQraFduUomABoC7JEQAvD_BwE">Pressure-sensitive Conductive Sheet (Velostat)</a></li>
+<li><a href="https://www.amazon.com/dp/B092HM55SQ?ref=ppx_yo2ov_dt_b_fed_asin_title&amp;th=1">Anti-slip Gloves</a></li>
+<li><a href="https://www.amazon.com/GH1200-Brush-Applicator-Nozzle-Cyanoacrylate/dp/B0D9SR1XNP/ref=sr_1_3?dib=eyJ2IjoiMSJ9.XOjNPA5U1xDtBJUZWk7DHXejkpRsMFpxCZxejko5J5Tjvt_lrNILVLFK5RsFqUpz4QOA_ex2JyfQAYZJL-kKh9f3UIBBF4qseMsiLeo3JbH5UcLUeDwVSA2y3jMWUKmXs42pgt-5_zETAYzSXW7lBNhx_giOEf0A9kZz1F1MKeW-S_FHVVE_SFYUwWfsyemD0vOR9w5VDMar2zsSOmmtOpC6IoHWzX90ZB7kvMe8gFY.Bf2M33syK1qe436yDlzgt2DI8hMu6ps5K2PSACJ_9cw&amp;dib_tag=se&amp;hvadid=548236050385&amp;hvdev=c&amp;hvexpln=0&amp;hvlocphy=9002000&amp;hvnetw=g&amp;hvocijid=14014353149079918094--&amp;hvqmt=e&amp;hvrand=14014353149079918094&amp;hvtargid=kwd-1183129925929&amp;hydadcr=29474_10168008&amp;keywords=super+glue+on+amazon&amp;mcid=14a6ea32bba73e9387210ce40e1804f5&amp;qid=1754664474&amp;sr=8-3">Super Glue</a></li>
+</ul>
+<hr>
+<h2>Manufacturing + Assembly Guide</h2>
+<p>Before starting, make sure you've completed the ordering steps above to obtain all required materials. A visual overview of the necessary materials is shown below:</p>
+<p><img src="/assets/manufacturing.png" alt="manufacturing"></p>
+<p>To build the gloves, you will need access to:</p>
+<ul>
+<li>A <strong>laser cutter</strong> (CO₂ recommended)</li>
+<li>A <strong>3D printer</strong> (PLA filament recommended)</li>
+</ul>
+<p>If you do not have access to these tools, you may use external vendors. We provide examples for laser cutting and 3D printing in the relevant sections below.</p>
+<h3>Step 1: Laser Cut Supporting Layers</h3>
+<video autoplay muted loop playsinline>
+  <source src="../assets/LaserCut.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<p>You will cut <strong>two adhesive-backed silicone rubber layers</strong> and <strong>one Velostat layer</strong>.</p>
+<p>If you don't have a laser cutter, you can outsource the job to:</p>
+<ul>
+<li><a href="https://www.sendcutsend.com">SendCutSend (rubbers/plastics)</a></li>
+<li><a href="https://www.ponoko.com">Ponoko (small-scale fabrication)</a></li>
+</ul>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Download the appropriate SVG outline:</p>
+<ul>
+<li><a href="/assets/smallGloveCut.svg">Small Glove Cut</a></li>
+<li><a href="/assets/largeGloveCut.svg">Large Glove Cut</a></li>
+</ul>
+</li>
+<li>
+<p>Open the SVG in your laser cutter software. Ensure the document units are set to <strong>millimeters (mm)</strong>. Verify the dimensions:</p>
+<ul>
+<li>Small outline height: <strong>178.17 mm</strong></li>
+<li>Large outline height: <strong>209.75 mm</strong></li>
+</ul>
+<p><img src="/assets/checkdims.png" alt="check dimensions"></p>
+</li>
+<li>
+<p>Refer to <a href="/assets/lasercutting.txt"><code>lasercutting.txt</code></a> for recommended <strong>power, speed, and frequency settings</strong>.</p>
+</li>
+<li>
+<p>Cut the following:</p>
+<ul>
+<li>
+<p><strong>Two silicone rubber layers:</strong></p>
+<ul>
+<li>One in the default orientation</li>
+<li>One mirrored horizontally</li>
+</ul>
+</li>
+<li>
+<p><strong>One Velostat layer</strong></p>
+</li>
+</ul>
+</li>
+</ol>
+<h3>Step 2: 3D Print Enclosure and Alignment Guide</h3>
+<p><img src="/assets/housing_prusa.png" alt="housing img"></p>
+<p>If you don't have a 3d printer, you can outsource the job to <a href="https://www.xometry.com/capabilities/3d-printing-service/pla/">Xometry</a></p>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Download the STL files:</p>
+<ul>
+<li>Enclosure (both files needed): <a href="/assets/pcbhousingtop.stl">Top</a>, <a href="/assets/pcbhousingbottom.stl">Bottom</a></li>
+<li>Alignment guide (choose the one for your size): <a href="/assets/largeGloveNestSized.stl">Large</a>, <a href="/assets/gloveSmallNestSized.stl">Small</a></li>
+</ul>
+</li>
+<li>
+<p>Print using <strong>PLA filament</strong>.</p>
+<ul>
+<li>Add supports (automatic painting for overhang &gt; 25%  is sufficient).</li>
+</ul>
+</li>
+</ol>
+<h3>Step 3: Align Sensor Layers and Attach Cables</h3>
+<p>⚠️ This is the <strong>most delicate step</strong>. Work carefully to avoid damaging the layers.</p>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Place one <strong>silicone rubber PCB layer</strong> (adhesive side up) into the alignment nest.</p>
+<ul>
+<li>Remove adhesive backing.</li>
+<li>Place the Velostat layer on top and press along the edges.</li>
+<li>Remove the two-layer stack from the nest.</li>
+</ul>
+</li>
+<li>
+<p>Flip the nest over. Place the <strong>second PCB layer</strong> adhesive side up.</p>
+<ul>
+<li>Remove adhesive backing.</li>
+<li>Place the two-layer stack (from step 1) on top, Velostat side down.</li>
+<li>Press edges to seal. Remove the three-layer stack.</li>
+</ul>
+</li>
+<li>
+<p>Place an adhesive-backed silicone rubber layer into the nest, adhesive side up.</p>
+<ul>
+<li>Remove backing.</li>
+<li>Place the three-layer stack on top. Press edges to seal. Remove four-layer stack.</li>
+</ul>
+</li>
+<li>
+<p>Flip the nest. Place the <strong>second silicone rubber layer</strong> adhesive side up.</p>
+<ul>
+<li>Remove backing.</li>
+<li>Place the four-layer stack PCB side down. Press edges to seal. Remove the final <strong>five-layer sensor assembly</strong>.</li>
+</ul>
+</li>
+<li>
+<p>Locate the flex connectors on the top and bottom sensor layers.</p>
+<ul>
+<li>Gently flip them up, insert a flex cable into each connector, then flip down to lock.</li>
+</ul>
+</li>
+</ol>
+<h3>Step 4: Glue Sensor into Glove</h3>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Turn the glove <strong>inside out</strong> and wear it, with the grippy side touching your palm.</p>
+</li>
+<li>
+<p>Place the sensor on the table in the same orientation as your hand. You can verify the orientation by placing the hand wearing the glove onto the sensor and making sure the thumbs and pinky fingers touch.</p>
+</li>
+<li>
+<p>Apply <strong>super glue</strong> to the <strong>tips of each sensor finger</strong>.</p>
+<ul>
+<li>Touch the glove fingertips to the glued sensor tips.</li>
+<li>Hold in place for ~45 seconds.</li>
+</ul>
+</li>
+<li>
+<p>Remove the glove, then flip it inside out again so that the sensor is now inside.</p>
+</li>
+</ol>
+<h3>Step 5: Connect Glove to Readout Circuit</h3>
+<p><strong>Instructions:</strong></p>
+<ol>
+<li>
+<p>Solder the female header pins onto the <strong>same side of the readout circuit</strong> that contains the flex cable connectors.</p>
+<ul>
+<li>Insert the Adafruit Feather ESP32 microcontroller into the headers, aligning with the <strong>back pins</strong> (some pins on USB port side will hang free - this is expected).</li>
+</ul>
+</li>
+<li>
+<p>Place the glove <strong>grippy side up</strong> on the table.</p>
+</li>
+<li>
+<p>Thread each flex cable through the corresponding slots in the 3D-printed enclosure.</p>
+</li>
+<li>
+<p>Connect the flex cables to the readout circuit's flex connectors.</p>
+</li>
+<li>
+<p>Fit the readout circuit firmly into the enclosure base and close the lid.</p>
+</li>
+<li>
+<p>Flip the enclosure over and thread a <strong>Velcro armband</strong> through the bottom slots for secure attachment.</p>
+</li>
+</ol>
+
   </main>
-  <footer class="site-footer">
-    <p>&copy; <span id="year"></span>  Devin Murphy.  Code and Hardware Open-source under MIT License — please credit the authors.</p>
+  <footer class="apple-footer">
+    <div class="footer-content">
+      <p>&copy; <span id="year"></span> Devin Murphy. Code and Hardware Open-source under MIT License — please credit the authors.</p>
+    </div>
   </footer>
 </body>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+  
+  // Active nav link highlighting
+  const currentPath = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPath || 
+        (currentPath !== '/' && currentPath.startsWith(link.getAttribute('href')) && link.getAttribute('href') !== '/')) {
+      link.classList.add('active');
+    }
+  });
 </script>
 </html> 
